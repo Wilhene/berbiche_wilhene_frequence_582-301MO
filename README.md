@@ -115,3 +115,21 @@ Modèle 3D<br>
 Par Weirdo.ar<br>
 https://sketchfab.com/3d-models/music-box-mid-poly-ec38d0550ad44eefae903a3ffd5f7577<br>
 CC Attribution
+
+October Crow
+Font
+Par DaFont
+https://www.dafont.com/october-crow.font
+100% FREE
+
+Gypsy Curse
+Font
+Par DaFont
+https://www.dafont.com/gypsy-curse.font
+100% FREE
+
+Breath of the House
+Font
+Par DaFont
+https://www.dafont.com/breath-of-the-house.font
+100% FREE
