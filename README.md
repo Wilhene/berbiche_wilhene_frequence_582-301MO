@@ -8,31 +8,31 @@ Auteur    Le pseudo ou le nom tel qu'affiché sur la page de l'asset
 Source    Le lien direct vers la page de l'asset (pas vers la page d'accueil du site)
 Licence    La licence exacte, même si c'est CC0 !
 
-Customizable Frames Gallery: Oil Paintings / Unity Assets Store <br>
+Customizable Frames Gallery: Oil Paintings<br>
 Pack de Modèles 3D + Textures<br>
 Par PolyKebap<br>
 https://assetstore.unity.com/packages/3d/props/customizable-frames-gallery-oil-paintings-368242<br>
 Standard Unity Asset Store EULA, Extension Asset
 
-First Person + Third Person | Character Controllers / Unity Assets Store<br>
+First Person + Third Person | Character Controllers<br>
 Modèle 3D<br>
 Unity Technologies<br>
 https://assetstore.unity.com/packages/3d/characters/first-person-third-person-character-controllers-196526<br>
 Non standard EULA
 
-FREE Doors with Keys: Ready to open / Unity Assets Store<br>
+FREE Doors with Keys: Ready to open<br>
 Pack de Modèles 3D<br>
 Par PolyKebap<br>
 https://assetstore.unity.com/packages/3d/props/free-doors-with-keys-ready-to-open-349626<br>
 Standard Unity Asset Store EULA, Extension Asset
 
-Furniture Mega Pack - Free / Unity<br>
+Furniture Mega Pack - Free<br>
 Pack de Modèles 3D<br>
 Par dlgames<br>
 https://assetstore.unity.com/packages/3d/props/furniture/furniture-mega-pack-free-330002<br>
 Standard Unity Asset Store EULA, Extension Asset
 
-Low Poly Interior Props Pack | 3Digitalis<br>
+Low Poly Interior Props Pack<br>
 Pack de Modèles 3D<br>
 Par 3Digitalis<br>
 https://assetstore.unity.com/packages/3d/props/low-poly-interior-props-pack-3digitalis-400108<br>
