@@ -8,50 +8,50 @@ Auteur    Le pseudo ou le nom tel qu'affiché sur la page de l'asset
 Source    Le lien direct vers la page de l'asset (pas vers la page d'accueil du site)
 Licence    La licence exacte, même si c'est CC0 !
 
-Customizable Frames Gallery: Oil Paintings / Unity Assets Store <br>
-Modèle 3D + Textures<br>
+Customizable Frames Gallery: Oil Paintings<br>
+Pack de Modèles 3D + Textures<br>
 Par PolyKebap<br>
 https://assetstore.unity.com/packages/3d/props/customizable-frames-gallery-oil-paintings-368242<br>
 Standard Unity Asset Store EULA, Extension Asset
 
-First Person + Third Person | Character Controllers / Unity Assets Store<br>
+First Person + Third Person | Character Controllers<br>
 Modèle 3D<br>
 Unity Technologies<br>
 https://assetstore.unity.com/packages/3d/characters/first-person-third-person-character-controllers-196526<br>
 Non standard EULA
 
-FREE Doors with Keys: Ready to open / Unity Assets Store<br>
-Modèle 3D<br>
+FREE Doors with Keys: Ready to open<br>
+Pack de Modèles 3D<br>
 Par PolyKebap<br>
 https://assetstore.unity.com/packages/3d/props/free-doors-with-keys-ready-to-open-349626<br>
 Standard Unity Asset Store EULA, Extension Asset
 
-Furniture Mega Pack - Free / Unity<br>
-Modèle 3D<br>
+Furniture Mega Pack - Free<br>
+Pack de Modèles 3D<br>
 Par dlgames<br>
 https://assetstore.unity.com/packages/3d/props/furniture/furniture-mega-pack-free-330002<br>
 Standard Unity Asset Store EULA, Extension Asset
 
-Low Poly Interior Props Pack | 3Digitalis<br>
-Modèle 3D<br>
+Low Poly Interior Props Pack<br>
+Pack de Modèles 3D<br>
 Par 3Digitalis<br>
 https://assetstore.unity.com/packages/3d/props/low-poly-interior-props-pack-3digitalis-400108<br>
 Standard Unity Asset Store EULA, Extension Asset
 
 Modern LED Lighting Pack<br>
-Modèle 3D<br>
+Pack de Modèles 3D<br>
 Par PolyKebap<br>
 https://assetstore.unity.com/packages/3d/props/electronics/modern-led-lighting-pack-340786<br>
 Standard Unity Asset Store EULA, Extension Asset
 
 Persiang Carpets - URP<br>
-Modèle 3D<br>
+Pack de Modèles 3D<br>
 Par CGPAL<br>
 https://assetstore.unity.com/packages/3d/props/persiang-carpets-urp-261455<br>
 Standard Unity Asset Store EULA, Extension Asset
 
 POLYGON - Sampler Pack - Art by Synty<br>
-Modèle 3D<br>
+Pack de Modèles 3D<br>
 Par Synty Studios<br>
 https://assetstore.unity.com/packages/3d/environments/polygon-sampler-pack-art-by-synty-207048<br>
 Standard Unity Asset Store EULA, Restricted Single Entity
@@ -63,13 +63,13 @@ https://assetstore.unity.com/packages/3d/props/electronics/tv-led-30-336056<br>
 Standard Unity Asset Store EULA, Extension Asset
 
 WindowsAndDoorsPack01<br>
-Modèle 3D<br>
+Pack de Modèles 3D<br>
 Par Mr Andrew Chapman<br>
 https://assetstore.unity.com/packages/3d/props/exterior/windowsanddoorspack01-133820<br>
 Standard Unity Asset Store EULA, Extension Asset
 
 Wood Furnitures 2<br>
-Modèle 3D<br>
+Pack de Modèles 3D<br>
 Par Loafbrr<br>
 https://assetstore.unity.com/packages/3d/props/furniture/wood-furnitures-2-409224<br>
 Standard Unity Asset Store EULA, Extension Asset
