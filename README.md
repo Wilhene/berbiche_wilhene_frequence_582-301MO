@@ -80,12 +80,6 @@ Par ReShi<br>
 https://sketchfab.com/3d-models/monster-from-sepulchre-3f74904f1504404dab1543ddda54a213<br>
 CC Attribution
 
-Bunny Plush<br>
-Modèle 3D<br>
-Par Samy_Mercurio<br>
-https://sketchfab.com/3d-models/bunny-plush-3d2b51d3a129425eae55b389be3af327<br>
-CC Attribution
-
 Walking on wood<br>
 Son<br>
 Par Soumages<br>
@@ -116,20 +110,26 @@ Par Weirdo.ar<br>
 https://sketchfab.com/3d-models/music-box-mid-poly-ec38d0550ad44eefae903a3ffd5f7577<br>
 CC Attribution
 
-October Crow
-Font
-Par DaFont
-https://www.dafont.com/october-crow.font
+October Crow<br>
+Font<br>
+Par DaFont<br>
+https://www.dafont.com/october-crow.font<br>
 100% FREE
 
-Gypsy Curse
-Font
-Par DaFont
-https://www.dafont.com/gypsy-curse.font
+Gypsy Curse<br>
+Font<br>
+Par DaFont<br>
+https://www.dafont.com/gypsy-curse.font<br>
 100% FREE
 
-Breath of the House
-Font
-Par DaFont
-https://www.dafont.com/breath-of-the-house.font
+Breath of the House<br>
+Font<br>
+Par DaFont<br>
+https://www.dafont.com/breath-of-the-house.font<br>
 100% FREE
+
+Decorative wall panels set Jali design CNC pattern, laser cutting pattern, router CNCcutting.Jali Laser cut decorative panel set with lace pattern. Free Vector<br>
+Texture<br>
+Par with shahariar<br>
+https://www.vecteezy.com/vector-art/32206895-decorative-wall-panels-set-jali-design-cnc-pattern-laser-cutting-pattern-router-cnccutting-jali-laser-cut-decorative-panel-set-with-lace-pattern<br>
+Free License
