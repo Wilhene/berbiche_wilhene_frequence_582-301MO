@@ -60,7 +60,7 @@ Material:
     - _Texture_Triplanar_Blend: 10
     - _Triplanar_Blend: 0
     m_Colors:
-    - _Texture_Size: {r: 1, g: 1, b: 1, a: 0}
+    - _Texture_Size: {r: 0.19, g: 1, b: 1, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &2273008753263543183
