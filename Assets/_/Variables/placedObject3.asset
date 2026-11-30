@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: ColliderEventSystem::ColliderEventSystem.BoolVariable
   m_Id: 9455b841004044ef8e27d6126b6f7934
   Persistent: 0
-  m_InitialValue: 1
+  m_InitialValue: 0
