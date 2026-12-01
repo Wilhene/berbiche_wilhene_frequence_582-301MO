@@ -460,21 +460,28 @@ public class NPCFollower : MonoBehaviour
     }
 #endif
 
-    // Cette fonction rend l'entité plus dangereuse
-    // uniquement pendant la phase finale de 60 secondes.
+    
+    // Active les nouvelles statistiques de l'entité
+    // pendant les 60 dernières secondes.
     public void ActivateFinalChase()
     {
-        // Augmente la distance à laquelle le joueur est détecté.
+        // Augmente la zone de détection du joueur.
         detectionRadius = 25f;
 
-        // Augmente la vitesse de poursuite de l'entité.
-        chaseSpeed = 6f;
+        // Augmente la vitesse lorsque l'entité marche.
+        walkSpeed = 4f;
 
-        // Force l'entité à courir pendant la poursuite.
+        // Augmente la vitesse lorsque l'entité poursuit le joueur.
+        chaseSpeed = 5f;
+
+        // Force l'entité à courir lorsqu'elle poursuit le joueur.
         runWhenChasing = true;
 
-        // Affiche une confirmation dans la Console.
-        Debug.Log("L'entité passe en mode FINAL !");
+        // Affiche les nouvelles vitesses dans la Console Unity.
+        Debug.Log("MODE FINAL : Walk = " + walkSpeed
+            + " | Chase = " + chaseSpeed
+            + " | Radius = " + detectionRadius);
     }
+
 
 }
