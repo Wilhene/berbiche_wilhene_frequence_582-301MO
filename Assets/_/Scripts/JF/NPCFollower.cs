@@ -459,4 +459,22 @@ public class NPCFollower : MonoBehaviour
         UnityEditor.Handles.Label(center + Vector3.right * radius, $" {label} {radius:0.#} m", style);
     }
 #endif
+
+    // Cette fonction rend l'entité plus dangereuse
+    // uniquement pendant la phase finale de 60 secondes.
+    public void ActivateFinalChase()
+    {
+        // Augmente la distance à laquelle le joueur est détecté.
+        detectionRadius = 25f;
+
+        // Augmente la vitesse de poursuite de l'entité.
+        chaseSpeed = 6f;
+
+        // Force l'entité à courir pendant la poursuite.
+        runWhenChasing = true;
+
+        // Affiche une confirmation dans la Console.
+        Debug.Log("L'entité passe en mode FINAL !");
+    }
+
 }
