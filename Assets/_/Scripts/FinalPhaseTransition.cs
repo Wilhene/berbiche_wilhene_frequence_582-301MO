@@ -7,141 +7,276 @@ using System.Collections;
 // Ce script gère la transition vers les 60 secondes finales.
 public class FinalPhaseTransition : MonoBehaviour
 {
-    // Catégorie du cri dans l'Inspector.
+    // =========================
+    // CRI DE L'ENTITÉ
+    // =========================
+
+    // Crée une catégorie dans l'Inspector.
     [Header("Cri de l'entité")]
 
-    // AudioSource qui contient le cri du monstre.
+    // AudioSource contenant le cri du monstre.
     public AudioSource entityScream;
 
-    // Catégorie du tremblement de caméra.
+
+    // =========================
+    // CAMERA SHAKE
+    // =========================
+
+    // Crée une catégorie dans l'Inspector.
     [Header("Camera Shake")]
 
-    // Événement qui déclenchera le tremblement de caméra.
+    // Événement qui déclenche le tremblement de caméra.
     public UnityEvent onCameraShake;
 
-    // Catégorie des lumières.
+
+    // =========================
+    // LUMIÈRES DU SANCTUAIRE
+    // =========================
+
+    // Crée une catégorie dans l'Inspector.
     [Header("Lumières à éteindre")]
 
-    // Liste des lumières du sanctuaire, sauf la flashlight.
+    // Lumières du sanctuaire qui doivent s'éteindre.
+    // Ne pas ajouter la flashlight dans ce tableau.
     public Light[] sanctuaryLights;
 
-    // Catégorie du monstre.
+
+    // =========================
+    // FLASHLIGHT FINALE
+    // =========================
+
+    // Crée une catégorie dans l'Inspector.
+    [Header("Flashlight finale")]
+
+    // Lumière de la lampe de poche du joueur.
+    public Light playerFlashlight;
+
+    // Nouvelle intensité pendant la phase finale.
+    public float finalFlashlightIntensity = 80f;
+
+    // Nouvelle portée pendant la phase finale.
+    public float finalFlashlightRange = 40f;
+
+
+    // =========================
+    // ENTITÉ
+    // =========================
+
+    // Crée une catégorie dans l'Inspector.
     [Header("Entité")]
 
-    // Référence vers le NPCFollower du monstre.
+    // Script qui contrôle les déplacements du monstre.
     public NPCFollower monsterFollower;
 
-    // Catégorie des cachettes.
+
+    // =========================
+    // CACHETTES
+    // =========================
+
+    // Crée une catégorie dans l'Inspector.
     [Header("Cachettes")]
 
-    // Contient uniquement les interactions des cachettes.
+    // Interactions CES des cachettes à désactiver.
     public GameObject[] hidingInteractions;
 
-    // Catégorie du chronomètre.
+
+    // =========================
+    // TIMER FINAL
+    // =========================
+
+    // Crée une catégorie dans l'Inspector.
     [Header("Timer final")]
 
-    // Référence vers le script du compte à rebours existant.
+    // Référence vers le script des 60 secondes.
     public FinalRitualTimer finalTimer;
 
-    // Empêche de déclencher cette séquence plusieurs fois.
+
+    // =========================
+    // RÉGLAGES DU VACILLEMENT
+    // =========================
+
+    // Crée une catégorie dans l'Inspector.
+    [Header("Réglages du vacillement")]
+
+    // Nombre de clignotements avant le blackout.
+    public int flickerCount = 6;
+
+    // Temps pendant lequel les lumières restent éteintes.
+    public float lightsOffDuration = 0.12f;
+
+    // Temps pendant lequel les lumières restent allumées.
+    public float lightsOnDuration = 0.12f;
+
+    // Délai supplémentaire avant le blackout définitif.
+    public float blackoutDelay = 0f;
+
+
+    // =========================
+    // VARIABLE INTERNE
+    // =========================
+
+    // Empêche de déclencher plusieurs fois la transition.
     private bool transitionStarted = false;
+
+
+    // =========================
+    // COMMENCER LA TRANSITION
+    // =========================
 
     // Fonction appelée par le CES après les trois sceaux.
     public void StartFinalSequence()
     {
-        // Empêche de recommencer la transition.
+        // Vérifie si la transition a déjà commencé.
         if (transitionStarted)
             return;
 
-        // Mémorise que la transition a commencé.
+        // Indique que la transition a commencé.
         transitionStarted = true;
 
-        // Démarre la séquence des effets.
+        // Lance les événements dans le bon ordre.
         StartCoroutine(FinalSequence());
     }
+
+
+    // =========================
+    // SÉQUENCE FINALE
+    // =========================
 
     // Cette fonction déroule les effets dans le bon ordre.
     private IEnumerator FinalSequence()
     {
-        // Joue le cri de l'entité.
+        // Vérifie que le son du cri existe.
         if (entityScream != null)
+        {
+            // Joue le cri du monstre.
             entityScream.Play();
+        }
 
-        // Déclenche l'événement de caméra shake.
+        // Déclenche le Camera Shake configuré dans Unity.
         onCameraShake.Invoke();
 
-        // Fait vaciller les lumières six fois.
-        for (int i = 0; i < 6; i++)
+
+        // =========================
+        // VACILLEMENT DES LUMIÈRES
+        // =========================
+
+        // Répète les clignotements selon la valeur choisie.
+        for (int i = 0; i < flickerCount; i++)
         {
             // Éteint temporairement les lumières.
             SetSanctuaryLights(false);
 
-            // Attend 0,12 seconde.
-            yield return new WaitForSeconds(0.12f);
+            // Attend pendant la durée choisie.
+            yield return new WaitForSeconds(lightsOffDuration);
 
-            // Rallume les lumières.
+            // Rallume temporairement les lumières.
             SetSanctuaryLights(true);
 
-            // Attend 0,12 seconde.
-            yield return new WaitForSeconds(0.12f);
+            // Attend pendant la durée choisie.
+            yield return new WaitForSeconds(lightsOnDuration);
         }
+
+        // Attend un dernier délai avant le blackout.
+        yield return new WaitForSeconds(blackoutDelay);
+
+
+        // =========================
+        // BLACKOUT FINAL
+        // =========================
 
         // Éteint définitivement les lumières du sanctuaire.
         SetSanctuaryLights(false);
 
-        // Désactive l'éclairage ambiant venant de l'environnement.
+        // Passe l'éclairage ambiant en mode couleur unique.
         RenderSettings.ambientMode = AmbientMode.Flat;
 
-        // Met la couleur de la lumière ambiante en noir.
+        // Rend la lumière ambiante complètement noire.
         RenderSettings.ambientLight = Color.black;
 
-        // Réduit les réflexions provenant du ciel.
+        // Supprime l'intensité des réflexions de l'environnement.
         RenderSettings.reflectionIntensity = 0f;
 
-        // Parcourt toutes les interactions de cachette.
+
+        // =========================
+        // AUGMENTATION DE LA FLASHLIGHT
+        // =========================
+
+        // Vérifie que la flashlight existe.
+        if (playerFlashlight != null)
+        {
+            // Augmente son intensité pendant la phase finale.
+            playerFlashlight.intensity = finalFlashlightIntensity;
+
+            // Augmente sa portée pendant la phase finale.
+            playerFlashlight.range = finalFlashlightRange;
+        }
+
+
+        // =========================
+        // DÉSACTIVATION DES CACHETTES
+        // =========================
+
+        // Parcourt les interactions des cachettes.
         foreach (GameObject hidingInteraction in hidingInteractions)
         {
             // Vérifie que l'interaction existe.
             if (hidingInteraction != null)
             {
-                // Empêche le joueur d'entrer dans cette cachette.
+                // Empêche le joueur d'utiliser cette cachette.
                 hidingInteraction.SetActive(false);
             }
         }
 
-        // Vérifie que le monstre possède son script de poursuite.
+
+        // =========================
+        // MONSTRE PLUS DANGEREUX
+        // =========================
+
+        // Vérifie que le NPCFollower existe.
         if (monsterFollower != null)
         {
-            // Active sa vitesse et sa détection finales.
+            // Augmente sa vitesse et sa distance de détection.
             monsterFollower.ActivateFinalChase();
         }
 
-        // Vérifie que le timer existe.
+
+        // =========================
+        // DÉCLENCHEMENT DU TIMER
+        // =========================
+
+        // Vérifie que le script du timer existe.
         if (finalTimer != null)
         {
-            // Lance les 60 secondes de survie.
+            // Lance la séquence du timer.
+            // Si tu as ajouté le dialogue de la petite fille,
+            // son délai sera géré par FinalRitualTimer.
             finalTimer.StartRitual();
         }
         else
         {
-            // Signale un problème si le timer est absent.
+            // Affiche une erreur si le timer est absent.
             Debug.LogError("FinalRitualTimer non assigné !");
         }
 
-        // Confirme que la phase finale a commencé.
+        // Confirme que la phase finale est activée.
         Debug.Log("BLACKOUT ! PHASE FINALE ACTIVÉE !");
     }
 
-    // Fonction utilisée pour allumer ou éteindre les lumières.
+
+    // =========================
+    // ALLUMER / ÉTEINDRE LES LUMIÈRES
+    // =========================
+
+    // Cette fonction contrôle toutes les lumières du sanctuaire.
     private void SetSanctuaryLights(bool enabledState)
     {
-        // Parcourt toutes les lumières assignées.
+        // Parcourt chaque lumière du tableau.
         foreach (Light sanctuaryLight in sanctuaryLights)
         {
             // Vérifie que la lumière existe.
             if (sanctuaryLight != null)
             {
-                // Active ou désactive la lumière.
+                // Allume ou éteint la lumière.
                 sanctuaryLight.enabled = enabledState;
             }
         }
