@@ -133,3 +133,33 @@ Texture<br>
 Par with shahariar<br>
 https://www.vecteezy.com/vector-art/32206895-decorative-wall-panels-set-jali-design-cnc-pattern-laser-cutting-pattern-router-cnccutting-jali-laser-cut-decorative-panel-set-with-lace-pattern<br>
 Free License
+
+energy<br>
+Son<br>
+Par Leszek_Szary (Freesound)<br>
+https://pixabay.com/fr/sound-effects/films-et-effets-sp%C3%A9ciaux-energy-90321/<br>
+Pixabay Content License
+
+Whoosh Cinematic 5<br>
+Son<br>
+Par DRAGON-STUDIO<br>
+https://pixabay.com/fr/sound-effects/films-et-effets-sp%C3%A9ciaux-whoosh-cinematic-5-376880/<br>
+Pixabay Content License
+
+Glass Shattering<br>
+Son<br>
+Par DRAGON-STUDIO<br>
+https://pixabay.com/fr/sound-effects/m%C3%A9nage-glass-shattering-504035/<br>
+Pixabay Content License
+
+High-Voltage Spark<br>
+Son<br>
+Par faespencer<br>
+https://pixabay.com/fr/sound-effects/films-et-effets-sp%C3%A9ciaux-high-voltage-spark-486895/<br>
+Pixabay Content License
+
+Sci Fi Energy Shield Activation<br>
+Son<br>
+Par Vadim_Makes_Sound<br>
+https://pixabay.com/fr/sound-effects/films-et-effets-sp%C3%A9ciaux-sci-fi-energy-shield-activation-566095/<br>
+Pixabay Content License
