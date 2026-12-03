@@ -5,6 +5,9 @@ using UnityEngine;
 // Permet d'utiliser TextMeshPro pour afficher notre timer à l'écran.
 using TMPro;
 
+// Permet d'utiliser les Coroutines pour attendre quelques secondes.
+using System.Collections;
+
 
 // Création de notre script FinalRitualTimer.
 // MonoBehaviour permet à ce script d'être placé sur un GameObject dans Unity.
@@ -32,6 +35,22 @@ public class FinalRitualTimer : MonoBehaviour
 
     // Référence vers le texte TextMeshPro qui affichera le temps.
     public TMP_Text timerText;
+
+    // =========================
+// DIALOGUE AVANT LE TIMER
+// =========================
+
+// Crée une catégorie dans l'Inspector.
+[Header("Dialogue avant la survie")]
+
+
+// AudioSource contenant la voix de la petite fille.
+public AudioSource girlVoice;
+
+
+// Délai avant que le timer apparaisse.
+// Exemple : 4 secondes pour laisser parler la petite fille.
+public float dialogueDelay = 4f;
 
 
     // =========================
@@ -78,6 +97,9 @@ public class FinalRitualTimer : MonoBehaviour
     // true = terminé
     private bool ritualFinished = false;
 
+    // Indique si le compte à rebours descend réellement.
+private bool timerRunning = false;
+
 
     // =========================
     // START
@@ -115,11 +137,10 @@ public class FinalRitualTimer : MonoBehaviour
     {
         // Si la phase finale n'a PAS commencé
         // OU si elle est déjà terminée...
-        if (!ritualStarted || ritualFinished)
-
-            // ...on arrête Update ici.
-            // Le timer ne descend donc pas.
-            return;
+        // Le timer descend seulement après le dialogue.
+// Il s'arrête également une fois le rituel terminé.
+if (!timerRunning || ritualFinished)
+    return;
 
 
         // Retire du temps au timer.
@@ -166,46 +187,62 @@ public class FinalRitualTimer : MonoBehaviour
     // IMPORTANT :
     // Dans notre jeu, cette fonction est appelée
     // APRÈS que les 3 sceaux ont été détruits.
+    
+    // Cette fonction est appelée par FinalPhaseTransition
+    // après le blackout.
     public void StartRitual()
     {
-        // Vérifie si la phase finale a déjà commencé.
-        if (ritualStarted)
-
-            // Si oui, on arrête ici.
-            // Cela empêche de lancer le timer plusieurs fois.
+        // Empêche de lancer le timer plusieurs fois.
+        if (ritualStarted || ritualFinished)
             return;
 
-
-        // La phase finale est maintenant commencée.
+        // Mémorise que la séquence a commencé.
         ritualStarted = true;
 
+        // Lance le dialogue avant le compte à rebours.
+        StartCoroutine(StartSurvivalAfterDialogue());
+    }
 
-        // Remet le timer à sa durée complète.
-        // Exemple : 60 secondes.
-        timer = survivalTime;
-
-
-        // Vérifie que le texte existe.
+    // Attend la fin du dialogue avant de lancer les 60 secondes.
+    private IEnumerator StartSurvivalAfterDialogue()
+    {
+        // Cache le timer pendant que la petite fille parle.
         if (timerText != null)
         {
-            // Rend le timer visible à l'écran.
+            // Désactive le texte du chronomètre.
+            timerText.gameObject.SetActive(false);
+        }
+
+        // Joue la voix de la petite fille si elle existe.
+        if (girlVoice != null)
+        {
+            // Déclenche le fichier audio.
+            girlVoice.Play();
+        }
+
+        // Attend le délai configuré dans l'Inspector.
+        yield return new WaitForSeconds(dialogueDelay);
+
+        // Remet le compte à rebours à sa durée complète.
+        timer = survivalTime;
+
+        // Affiche le timer après le dialogue.
+        if (timerText != null)
+        {
+            // Active le texte du chronomètre.
             timerText.gameObject.SetActive(true);
         }
 
-
-        // Actualise immédiatement le texte.
-        // Le joueur verra donc directement :
-        //
-        // SURVIVE
-        // 60
+        // Affiche immédiatement SURVIVE et 60.
         UpdateTimerUI();
 
+        // Autorise Update() à commencer le décompte.
+        timerRunning = true;
 
-        // Écrit ce message dans la Console de Unity.
-        // C'est simplement utile pour vérifier
-        // que StartRitual() a bien été déclenché.
-        Debug.Log("PHASE FINALE : SURVIVEZ 60 SECONDES");
+        // Affiche une confirmation dans la Console.
+        Debug.Log("PHASE FINALE : SURVIVEZ 60 SECONDES !");
     }
+
 
 
     // =========================
@@ -240,7 +277,7 @@ public class FinalRitualTimer : MonoBehaviour
             //
             // Ça évite d'afficher quelque chose comme :
             // 59.827364 secondes.
-            timerText.text = "SURVIVE\n" + Mathf.CeilToInt(timer);
+            timerText.text = "SURVIVEZ\n" + Mathf.CeilToInt(timer);
         }
     }
 
