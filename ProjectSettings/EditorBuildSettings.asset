@@ -23,8 +23,5 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_/Scenes/Wn.unity
     guid: 10b8f1f7a5f6b4849add4d92e49b8644
-  - enabled: 1
-    path: Assets/_/Scenes/Fin demo.unity
-    guid: dffcb206197476f46bd3c868602ce68b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
