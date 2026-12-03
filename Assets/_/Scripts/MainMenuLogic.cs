@@ -26,7 +26,7 @@ public class MainMenuLogic : MonoBehaviour
     private IEnumerator StartGame()
     {
         // Attend un peu pour laisser jouer le son
-        yield return new WaitForSecondsRealtime(0.2f);
+        yield return new WaitForSecondsRealtime(2f);
 
         // Efface l'ancienne progression
         if (GameProgress.Instance != null)

@@ -76,6 +76,16 @@ public float dialogueDelay = 4f;
     // Référence vers la porte qui bloque la sortie finale.
     public GameObject finalDoor;
 
+    // =========================
+// MUSIQUE DE LA BOÎTE
+// =========================
+
+// Crée une catégorie dans l'Inspector.
+[Header("Musique de la boîte à musique")]
+
+// Référence vers l'AudioSource de la boîte à musique.
+public AudioSource musicBoxAudio;
+
 
     // =========================
     // VARIABLES INTERNES
@@ -296,12 +306,19 @@ if (!timerRunning || ritualFinished)
         // de faire descendre le timer.
         ritualFinished = true;
 
+        // Vérifie que l'AudioSource de la boîte à musique existe.
+if (musicBoxAudio != null)
+{
+    // Arrête immédiatement la musique.
+    musicBoxAudio.Stop();
+}
+
 
         // Vérifie que notre texte existe.
         if (timerText != null)
         {
             // Remplace le countdown par un message final.
-            timerText.text = "RITUAL COMPLETE";
+            timerText.text = "RITUEL ACCOMPLI";
         }
 
 
