@@ -14,10 +14,6 @@ public class GameOverManager : MonoBehaviour
     {
         // Remet le jeu à vitesse normale.
         Time.timeScale = 1f;
-
-        // Libère et affiche la souris.
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
     }
 
     public void ContinueGame()
